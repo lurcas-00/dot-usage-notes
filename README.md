@@ -1,0 +1,59 @@
+# Dot × Codex：让 Dot 派活、Codex 执行？
+
+探索原生本机连接与 MCP Bridge：梳理 X 上的方法，对照官方资料，记录实测进展与额度核查。
+
+**当前进度（2026-12-16）：** 本机已允许 Dot 访问，桥接草稿正在准备；Dot 直接调用子代理及其额度表现尚未实测。以下区分官方说明、第三方自述与本机观察，持续更新。
+
+## 调查记录
+
+调查日期：2026-12-16。先查 X 上的使用经验，再以官方资料核对。X 帖是作者的经历或演示，不代表当前账号和设备一定可用。
+
+## 适合交给小芽的事
+- 长期跟进：监测账单、房源或项目进度变化，整理结果并提醒；周期任务有频率和延迟限制，不能假定实时监控 X。
+- 项目协调：汇总承诺与待办、发现可能阻碍发布的问题、准备后续跟进材料；实际效果取决于连接的数据与授权。
+- 编程协作：让小芽发起或管理 Codex 任务、收回结果；连接本地电脑后，可在获准范围内使用本地文件和工具。执行前明确任务、机器和权限。
+- 日常工作：使用已连接的邮件、日历或文件识别变化与冲突，准备草稿；对外发送或交易仍应由用户明确授权。
+
+## X 上的桌面 Codex 线索
+- @runes_leo 称其 Dot 能读取、创建和续接 Codex Cloud 与 Local 任务并接回结果；普通 Chat 的原对话在其测试中不能直接接收指令。https://x.com/runes_leo/status/2125785362429510094
+- @WesRoth 介绍：从桌面 App 连接各台电脑，再告诉 Dot 在哪台机器运行任务；帖子未给出具体设置步骤。https://x.com/WesRoth/status/211995969177563388
+- @gabrielchua 演示通过手机和 Dot 发起 Codex Cloud 任务，并用 computer use 在 Mac 复现 bug；这不单独证明可续接已有本地线程。https://x.com/gabrielchua/status/2125476177062355115
+- @yeemio 提出只读审计：不修改文件、不点击、不新建任务，按本地窗口、仓库、浏览器、已有线程和额度分层要求可观察证据；其自述在 Mac 拉取了 3 个本地 Codex 线程，云 Work 状态不可读。https://x.com/yeemio/status/2129636873564004388
+- @44Exploration 报告 Dot 连接 Mac 后列出或读取 Codex 桌面任务报错；故障报告说明能力可能受环境影响。https://x.com/44Exploration/status/2130914691417333765
+- @testingcatalog 描述开发中的 Codex CLI Alpha 功能：从本地 CLI 用 /dot 打开主 Dot。它是从 CLI 访问 Dot 的另一方向，不等于 Dot 控制桌面已有线程；未在本机启用。https://x.com/testingcatalog/status/2130680085208289385
+
+## 核对与边界
+- OpenAI 文档称，启用本地电脑访问后，Dot 可创建本地 Work 或 Codex 线程并控制已有本地 Codex 线程。该企业文档注明可用性取决于工作区和 rollout；本机尚未连接或验证。https://learn.chatgpt.com/docs/enterprise/cloud-local-access
+- Dot 启动的 Codex/ChatGPT Work 线程计入既有用量并按适用费率计费，不能据第三方“免费无限”说法推断不扣额度。https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+- Scheduled Tasks 官方 FAQ：符合条件的付费计划周期任务最频繁每小时，且可能延迟；事件触发仅适用支持的事件。https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
+
+## 本次简单测试
+18 × 23 = 414，结果正确。小芽自述委派 A、B 并一度同时显示运行中，但无法提供可独立查看的运行记录、查询时间戳或各自起止时间；后台实际模型与并行性尚不能独立验证。
+
+后续：先确认桌面 App 的连接入口和权限，再用无副作用、只读任务验证指定的现有 Codex 线程；保留可观察证据，报告受阻项。
+
+## 补充：ChatGPT + MCP 本地编码方案
+- X 用户 @tiantangyes 描述用 Dot/ChatGPT 通过自定义 MCP 调用本机 Coding Tools MCP，再经 Cloudflare 隧道和 OAuth 连接。它能对指定项目读写、运行命令及测试；作者称 Codex 周额度归零时仍可用。这是作者自述，不是调用或接管现有桌面 Codex 会话。https://x.com/tiantangyes/status/2132521884214522186
+- 项目仓库存在且开源（Apache-2.0）：https://github.com/xyTom/coding-tools-mcp 。README 自述支持工作区限制和分级权限；开源与活跃度不等于安全审计，本机未安装或验证。
+- OpenAI 文档确认 ChatGPT 可在对话中连接自定义 MCP 服务器并使用工具；具体可用性取决于账户和工作区权限。https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+- 文章要求 ChatGPT 订阅和域名，不能由此推断免费无限。作者关于额度的观察未在本机复现；若 Dot 启动原生 Codex 任务，官方说明仍计入适用套餐额度。
+
+## 补充：Dot 到 Codex 的 MCP Bridge
+- 12 月 13 日后续帖：https://x.com/chen_toms613/status/2131954298498273693 。帖子提供的是让智能体生成本地 MCP 服务的提示词，不是现成的 Bridge 项目或可复验的配置；是否能由 Dot 直接调用 Codex 子代理并取回结果仍待验证。
+- 12 月 16 日一位用户自述桥接和自动测试已完成，但 Dot 直接调用子代理并取回结果仍未完成：https://x.com/TheOnlyhxvn/status/2133170625925820427 。该报告未展示可复核的实现或额度证据。
+- 其他帖子关于“不扣额度”的说法缺少可复验的账单对比；不能据此认定免费或无限。当前账户的使用情况页面写明 ChatGPT 和 Codex 功能共用套餐额度。
+- 本机状态：Codex 正在隔离目录准备源码并核验接口；尚未运行生成的服务、配置 MCP 或完成端到端测试。
+
+## 补充：原生连接与桥接线索
+- 原生路径：OpenAI 开发者帖称 Dot 可借助 Codex 构建、测试并交回 PR，也可连接电脑处理本地文件和代码。https://x.com/OpenAIDevs/status/2104989680987238814
+- 企业文档称，启用本地电脑访问后，Dot 可创建本地 Work/Codex 线程并控制已有本地 Codex 线程；适用范围取决于工作区和功能开放情况。https://learn.chatgpt.com/docs/enterprise/cloud-local-access
+- 本机观察：小芽设备页最初显示此电脑无访问权限；用户授权后显示已允许访问。小芽刷新后报告电脑在线，但此次尚未接入本机或验证已有 Codex 线程。设备授权不等于 MCP Bridge 已连接。
+- @yeemio 的只读审计帖自述在 macOS 拉出最近三个本地 Codex 线程；是个人报告，不是本机验证。https://x.com/yeemio/status/2129636873564004388
+- @runes_leo 自述 Dot 能读取、创建、续接 Codex Cloud 和 Local 任务；@gabrielchua 的演示是 Cloud 任务配合 Mac computer use，不能单独证明续接已有本地线程。https://x.com/runes_leo/status/2125785362429510094  https://x.com/gabrielchua/status/2125476177062355115
+- @testingcatalog 介绍 Codex CLI 内的 /dot 入口，这是从 CLI 打开 Dot 的另一方向，不等于 Dot 直接控制桌面 Codex。该功能未在本机配置或验证。https://x.com/testingcatalog/status/2130680085208289385
+- @Lovislexus 提议添加 MCP Bridge 并委派 Astra 子代理，但未给出具体 Bridge 项目、配置或可复核的额度数据。https://x.com/Lovislexus/status/2131886564846477582
+- @chen_toms613 的早期帖及评论同样缺少启动命令或地址；评论明确询问如何添加 Bridge。12 月 13 日后续则提供生成服务的提示词，而非现成可复验的实现。https://x.com/chen_toms613/status/2131609820667199912
+- 桌面 ChatGPT 的“插件 → MCP 服务器”提供自定义 MCP 表单，可填 STDIO 启动命令/参数或流式 HTTP 地址；这只是配置入口，不能证明 Dot 可直接调用指定工具，也不是一键桥接。
+- 本次准备：Codex 正依据后续帖在隔离目录编写源码、测试和说明，并核查公开接口；目前尚未运行生成的服务或测试、安装依赖、配置 MCP 或证明 Dot 到子代理的端到端调用。请求特定模型不等于实际使用该模型。后续实测结果应另行记录。
+- 额度：官方文章称 Dot 启动的 Codex/Work 线程计入套餐额度；当前设置页面也称 ChatGPT 与 Codex 功能共用额度。第三方“不扣常规额度/免费无限”说法尚无可复核的账单对比，不应视为结论。
+- Codex 此次尝试打开 12 月 13 日 X 链接时未能读取正文，改以人工补充的内容核对。这只说明本次读取失败。
