@@ -115,3 +115,5 @@ Coding Tools MCP 的思路是本地服务、受控工作区、OAuth 和 HTTPS �
 ## 一起学习和交流
 
 如果你也想学习或实践，欢迎[关注我的 GitHub](https://github.com/lurcas-00)，到[仓库的 Issues](https://github.com/lurcas-00/dot-usage-notes/issues)留言交流；想加入交流群也可以留言告诉我。需要进一步的实操指导，也欢迎联系，具体安排和费用另议。
+
+如果这篇记录对你有帮助，欢迎给[仓库](https://github.com/lurcas-00/dot-usage-notes)点个 Star，关注后续更新。
