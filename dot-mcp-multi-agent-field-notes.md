@@ -90,3 +90,5 @@ Coding Tools MCP 则向获授权的客户端提供本机工具，不等同于接
 不要把“看见一个绿色状态”当成终点。先本地、再认证、再受限调用，最后进入真实项目；每一步分别保留失败、处理和验证边界。让负责人、工具、产物与回执一一对应，多路并行才不容易变成一团说不清的忙碌。
 
 如果这份 Dot 与 MCP 实战记录对你有帮助，欢迎到[仓库](https://github.com/lurcas-00/dot-usage-notes)点个 Star，关注后续更新；遇到连接、调度或实测问题，也欢迎在 [Issues](https://github.com/lurcas-00/dot-usage-notes/issues) 分享你的经验，一起交流。
+
+也欢迎[关注我的 GitHub](https://github.com/lurcas-00)。想加入交流群或进一步学习、实践的朋友，可以在 Issues 留言；实操指导的具体安排和费用另议。
