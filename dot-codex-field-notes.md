@@ -1,5 +1,7 @@
 # 我让 Dot 指挥本机 Codex 干活：子代理能跑起来吗？到底会不会耗额度？
 
+> **交流联系：** 志同道合、想深入交流或一起学习实践的朋友，欢迎发邮件至 [1714524961@qq.com](mailto:1714524961@qq.com)，或通过 QQ 1714524961 联系我。
+
 ## 先看结论：已经跑通了哪一段？
 
 **原生路线已做过本机实测：Dot 派发任务，本机 Codex 创建线程、调用子代理并返回结果。** 这不等同于“Dot 通过自建 MCP Bridge 控制 Codex”；后者仍未做端到端验证。
@@ -117,3 +119,4 @@ Coding Tools MCP 的思路是本地服务、受控工作区、OAuth 和 HTTPS �
 如果你也想学习或实践，欢迎[关注我的 GitHub](https://github.com/lurcas-00)，到[仓库的 Issues](https://github.com/lurcas-00/dot-usage-notes/issues)留言交流；想加入交流群也可以留言告诉我。需要进一步的实操指导，也欢迎联系，具体安排和费用另议。
 
 如果这篇记录对你有帮助，欢迎给[仓库](https://github.com/lurcas-00/dot-usage-notes)点个 Star，关注后续更新。
+
