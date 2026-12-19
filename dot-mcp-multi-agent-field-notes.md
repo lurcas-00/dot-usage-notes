@@ -1,3 +1,5 @@
+[阅读目录：认识我、开发方法与更多笔记](https://github.com/lurcas-00/project-experience-notes/blob/main/INDEX.md)
+
 # 不用 Codex、不耗额度？Dot + MCP 能在 Mac 上“一键复原游戏”吗？
 
 > **交流联系：** 志同道合、想深入交流或一起学习实践的朋友，欢迎发邮件至 [1714524961@qq.com](mailto:1714524961@qq.com)，或通过 QQ 1714524961 联系我。
