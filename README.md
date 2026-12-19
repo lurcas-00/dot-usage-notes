@@ -1,3 +1,5 @@
+[阅读目录：认识我、开发方法与更多笔记](https://github.com/lurcas-00/project-experience-notes/blob/main/INDEX.md)
+
 # Dot 实测笔记：两条路线
 
 这里整理了在 Mac 上探索 Dot 协作的两种方法。两篇文章分别记录操作、问题与验证范围；先看区别，再按需要进入正文。
